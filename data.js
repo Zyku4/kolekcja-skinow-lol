@@ -1,0 +1,50 @@
+// Słownik awaryjny (jeśli użytkownik nie ma internetu lub API nie odpowiada)
+const fallbackMaxSkinsData = {
+    "aatrox": 9, "ahri": 17, "akali": 19, "akshan": 3, "alistar": 15, "amumu": 13, "anivia": 12, "annie": 15, "aphelios": 4, "ashe": 15, 
+    "aurelion sol": 4, "azir": 6, "bard": 5, "bel'veth": 2, "blitzcrank": 14, "brand": 10, "braum": 8, "briar": 1, "caitlyn": 15, 
+    "camille": 6, "cassiopeia": 7, "cho'gath": 9, "corki": 11, "darius": 10, "diana": 10, "dr. mundo": 11, "draven": 11, "ekko": 10, 
+    "elise": 7, "evelynn": 12, "ezreal": 17, "fiddlesticks": 10, "fiora": 13, "fizz": 11, "galio": 8, "gangplank": 11, "garen": 14, 
+    "gnar": 9, "gragas": 11, "graves": 12, "gwen": 4, "hecarim": 10, "heimerdinger": 8, "hwei": 1, "illaoi": 5, "irelia": 13, 
+    "ivern": 4, "janna": 13, "jarvan iv": 13, "jax": 14, "jayce": 8, "jhin": 8, "jinx": 10, "k'sante": 2, "kai'sa": 11, 
+    "kalista": 5, "karma": 13, "karthus": 8, "kassadin": 9, "katarina": 15, "kayle": 14, "kayn": 5, "kennen": 9, "kha'zix": 7, 
+    "kindred": 5, "kled": 4, "kog'maw": 14, "leblanc": 11, "lee sin": 15, "leona": 14, "lillia": 4, "lissandra": 7, "lucian": 10, 
+    "lulu": 12, "lux": 19, "malphite": 13, "malzahar": 10, "maokai": 9, "master yi": 15, "milio": 1, "miss fortune": 18, 
+    "mordekaiser": 11, "morgana": 13, "naafiri": 1, "nami": 11, "nasus": 12, "nautilus": 8, "neeko": 5, "nidalee": 13, "nilah": 2, 
+    "nocturne": 10, "nunu": 10, "nunu & willump": 10, "olaf": 11, "orianna": 11, "ornn": 3, "pantheon": 12, "poppy": 12, "pyke": 8, "qiyana": 5, 
+    "quinn": 6, "rakan": 7, "rammus": 10, "rek'sai": 4, "rell": 3, "renata glasc": 2, "renekton": 13, "rengar": 7, "riven": 15, 
+    "rumble": 6, "ryze": 14, "samira": 4, "sejuani": 11, "senna": 7, "seraphine": 6, "sett": 6, "shaco": 9, "shen": 10, 
+    "shyvana": 8, "singed": 10, "sion": 7, "sivir": 15, "skarner": 6, "smolder": 1, "sona": 12, "soraka": 13, "swain": 8, 
+    "sylas": 6, "syndra": 10, "tahm kench": 5, "taliyah": 4, "talon": 9, "taric": 6, "teemo": 14, "thresh": 14, "tristana": 14, 
+    "trundle": 7, "tryndamere": 11, "twisted fate": 14, "twitch": 12, "udyr": 6, "urgot": 6, "varus": 10, "vayne": 15, 
+    "veigar": 13, "vel'koz": 5, "vex": 2, "vi": 10, "viego": 5, "viktor": 6, "vladimir": 12, "volibear": 9, "warwick": 12, 
+    "wukong": 8, "xayah": 7, "xerath": 6, "xin zhao": 10, "yasuo": 14, "yone": 5, "yorick": 6, "yuumi": 5, "zac": 5, 
+    "zed": 10, "zeri": 3, "ziggs": 10, "zilean": 7, "zoe": 6, "zyra": 9
+};
+
+// Początkowa, zweryfikowana baza 34 skinów dla użytkownika
+const defaultSkinsData = [
+    { champ: "Ahri", skins: ["Challenger Ahri", "Elderwood Ahri", "K/DA ALL OUT Ahri", "Spirit Blossom Ahri"] },
+    { champ: "Ashe", skins: ["Championship Ashe", "Sherwood Forest Ashe"] },
+    { champ: "Caitlyn", skins: ["Arcade Caitlyn", "Arcane Caitlyn"] },
+    { champ: "Cho'Gath", skins: ["Loch Ness Cho'Gath"] },
+    { champ: "Gragas", skins: ["Oktoberfest Gragas", "Space Groove Gragas"] },
+    { champ: "Graves", skins: ["Battle Professor Graves", "Snow Day Graves"] },
+    { champ: "Janna", skins: ["Heavenly Scale Janna"] },
+    { champ: "Jayce", skins: ["Arcane Jayce"] },
+    { champ: "Jinx", skins: ["Arcane Jinx"] },
+    { champ: "Karma", skins: ["Odyssey Karma"] },
+    { champ: "Kayn", skins: ["Snow Moon Kayn"] },
+    { champ: "Lucian", skins: ["Victorious Lucian"] },
+    { champ: "Miss Fortune", skins: ["Captain Fortune", "Cowgirl Miss Fortune"] },
+    { champ: "Nocturne", skins: ["Old God Nocturne"] },
+    { champ: "Nunu & Willump", skins: ["Papercraft Nunu & Willump"] },
+    { champ: "Olaf", skins: ["Marauder Olaf"] },
+    { champ: "Orianna", skins: ["Dark Star Orianna"] },
+    { champ: "Renekton", skins: ["Outback Renekton"] },
+    { champ: "Seraphine", skins: ["Faerie Court Seraphine"] },
+    { champ: "Syndra", skins: ["Atlantean Syndra", "Spirit Blossom Syndra", "Withered Rose Syndra"] },
+    { champ: "Vex", skins: ["Empyrean Vex"] },
+    { champ: "Vi", skins: ["Arcane Vi"] },
+    { champ: "Xayah", skins: ["IG Xayah"] },
+    { champ: "Yone", skins: ["Heartsteel Yone"] }
+];

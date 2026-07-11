@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- Znacznik <html> określa początek całego dokumentu. 
+     Atrybut lang="pl" mówi przeglądarce i wyszukiwarkom, że strona jest po polsku. -->
+<html lang="pl">
+<head>
+    <!-- Sekcja <head> to "mózg" strony - zawiera informacje, których użytkownik nie widzi bezpośrednio (poza tytułem). -->
+    <meta charset="UTF-8"> <!-- Kodowanie znaków - dzięki temu działają polskie litery (ą, ę, ł itp.) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Ważne dla telefonów komórkowych, by strona dobrze się skalowała -->
+    <title>Kolekcja Skinów League of Legends</title> <!-- Tekst widoczny na karcie w przeglądarce -->
+    
+    <!-- Tutaj "podpinamy" nasze pliki, żeby kod był rozdzielony i czytelny -->
+    <link rel="stylesheet" href="style.css"> <!-- Podpinamy wygląd (CSS) -->
+    
+    <!-- Podpinamy skrypty. Atrybut "defer" sprawia, że ładują się one w tle i uruchamiają 
+         dopiero wtedy, gdy załaduje się cały HTML (żeby nie próbowały zmieniać czegoś, co jeszcze nie istnieje). -->
+    <script src="data.js" defer></script> <!-- Nasz "awaryjny" magazyn danych -->
+    <script src="script.js" defer></script> <!-- Nasz główny mózg aplikacji -->
+</head>
+<body>
+    <!-- Sekcja <body> to "ciało" strony - tutaj znajduje się wszystko, co widzisz na ekranie. -->
+
+    <!-- Tło mapy z animacją. To po prostu pusty blok (div), któremu w CSS nadaliśmy obrazek tła i animację przesuwania. -->
+    <div class="bg-map"></div>
+    
+    <!-- Ciemna nakładka na tło, żeby tekst na stronie był bardziej czytelny. -->
+    <div class="bg-overlay"></div>
+    
+    <!-- Pojemnik na magiczne cząsteczki (Hextech dust) - sam w sobie jest pusty, 
+         to JavaScript wrzuca tu małe kółeczka, a CSS dodaje im animację lotu. -->
+    <div id="particles-container" class="particles"></div>
+
+    <!-- Główny kontener naszej aplikacji. Klasa "glass-panel" nadaje mu szklany, rozmyty wygląd w CSS. -->
+    <div class="container glass-panel">
+        
+        <!-- Nagłówek (header) na samej górze. -->
+        <header>
+            <!-- Znacznik h1 to najważniejszy tytuł na stronie -->
+            <h1>
+                <!-- Użyliśmy tagu <span> (taki inline'owy kontener), by pokolorować tylko napis. -->
+                <span class="gradient-text">Ilość posiadanych skinów</span>
+                <!-- Div z licznikiem, który jest później aktualizowany przez JavaScript. -->
+                <div class="total-counter">0 / 0</div>
+            </h1>
+        </header>
+        
+        <!-- Panel dodawania skinów -->
+        <div class="add-panel glass-panel">
+            <h3>Dodaj Nowy Skin</h3>
+            <!-- Formularz flexboxowy - ustawia elementy w jednej linii obok siebie -->
+            <div class="add-form">
+                
+                <!-- Wrapper (opakowanie) dla pola postaci - potrzebny do pozycjonowania rozwijanej listy z wynikami pod spodem. -->
+                <div class="autocomplete-wrapper" id="champ-autocomplete-wrapper">
+                    <!-- Pole tekstowe (input). autocomplete="off" blokuje wbudowane podpowiedzi z przeglądarki, bo mamy własne. -->
+                    <input type="text" id="add-champ-input" placeholder="Nazwa postaci (np. Ahri)" autocomplete="off">
+                    <!-- Ukryta na start (klasa "hidden") lista podpowiedzi -->
+                    <div id="champ-dropdown" class="custom-dropdown hidden"></div>
+                </div>
+                
+                <!-- Analogiczny wrapper dla pola skina -->
+                <div class="autocomplete-wrapper" id="skin-autocomplete-wrapper">
+                    <input type="text" id="add-skin-input" placeholder="Wybierz lub wpisz nazwę skina" autocomplete="off">
+                    <div id="skin-dropdown" class="custom-dropdown hidden"></div>
+                </div>
+
+                <!-- Przycisk, który nasłuchuje kliknięcia: onclick="submitNewSkin()" 
+                     uruchamia odpowiednią funkcję z pliku script.js -->
+                <button class="btn btn-submit" onclick="submitNewSkin()">Dodaj</button>
+            </div>
+        </div>
+
+        <!-- Obszar z główną tabelą -->
+        <div class="table-wrapper glass-panel">
+            <table>
+                <!-- thead (Table Head) - nagłówki tabeli -->
+                <thead>
+                    <tr>
+                        <th class="col-champ">Postać</th>
+                        <th class="col-ratio">Ilość</th>
+                        <th class="col-skins">Posiadane Skiny</th>
+                        <th class="col-actions">Akcje</th>
+                    </tr>
+                </thead>
+                <!-- tbody (Table Body) - ciało tabeli. Jest puste w HTML-u, ponieważ
+                     nasz JavaScript dynamicznie generuje tutaj "wiersze" (<tr>) na podstawie danych. -->
+                <tbody id="table-body">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Ogromny podgląd skinów (Splash Art). Umieszczony jest poza głównym kontenerem, 
+         dzięki czemu CSS (position: fixed) nie blokuje się na filtrach rozmycia "glass-panel" 
+         i wyświetla się ładnie po prawej stronie ekranu. -->
+    <div id="skin-preview-panel" class="preview-panel hidden">
+        <img class="preview-image" id="preview-img" src="" alt="">
+    </div>
+</body>
+</html>
